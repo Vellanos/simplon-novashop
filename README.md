@@ -82,3 +82,17 @@ Une transaction est validée par fichier ; une erreur technique annule le fichie
 Les rejets individuels conservent les champs source et leur motif dans `rejects/lotN_table_execution.jsonl`. Les noms d’exécution sont uniques ; les exécutions précédentes ne sont pas écrasées. Ces fichiers restent locaux. Les tests emploient leurs propres journaux et rejets ; leur synthèse locale figure dans `.local/etl-tests/`.
 
 `logs/etl_log.csv` est un journal append-only à une entrée par fichier et étape. Colonnes : date_traitement, pipeline, etape, fichier_entree, cible, heure_debut, heure_fin, duree_s, lignes_traitees, lignes_rejetees, statut, message. Les heures sont en UTC, la durée en secondes et les chemins source relatifs. lignes_traitees compte toutes les lignes lues ; lignes_rejetees compte uniquement les invalides, sans les doublons. Les autres compteurs et l’identifiant d’exécution sont dans message. Statuts : ok, skip, error. Les identifiants `novashop_csv_oltp` et `load_categories`, `load_clients`, `load_produits`, `load_ventes` sont réutilisables par l’orchestrateur futur.
+
+## Entrepôt analytique et dbt
+
+```bash
+scripts/novashop warehouse-init   # schémas, permissions et tables staging
+scripts/novashop etl2             # transfert → snapshots → modèles → tests
+scripts/novashop warehouse-verify
+scripts/novashop warehouse-test   # tests avec bases temporaires isolées
+scripts/novashop dbt-docs
+```
+
+Les étapes sont également disponibles séparément : `staging`, `dbt-snapshot`, `dbt-run`, `dbt-test`. Les commandes normales n’utilisent jamais full-refresh. L’état métier de cette étape reste limité au lot 1. Les profils dbt demeurent locaux ; DBT_DATABASE permet de cibler les bases isolées pendant les tests.
+
+Le [modèle OLAP](docs/modele_olap.md) présente le flocon, les schémas physiques, SCD1/SCD2, les faits incrémentaux, la journalisation et les commandes de génération du lineage. Le journal CSV est commun aux deux ETL ; pour une source PostgreSQL, fichier_entree contient le nom de relation.

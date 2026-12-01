@@ -43,6 +43,15 @@ case "${1:-help}" in
   analyse-sources) .venv/bin/python scripts/analyse_sources.py ;;
   etl) .venv/bin/python src/etl.py "${2:?lot requis}" ;;
   etl-test) .venv/bin/python -m pytest tests/test_etl.py -q ;;
+  warehouse-init) .venv/bin/python src/warehouse.py init ;;
+  staging) .venv/bin/python src/warehouse.py transfer ;;
+  dbt-snapshot) .venv/bin/python src/warehouse.py snapshot ;;
+  dbt-run) .venv/bin/python src/warehouse.py run ;;
+  dbt-test) .venv/bin/python src/warehouse.py test ;;
+  dbt-docs) .venv/bin/python src/warehouse.py docs ;;
+  etl2) .venv/bin/python src/warehouse.py all ;;
+  warehouse-verify) PGPASSWORD="$DBT_PASSWORD" psql -h 127.0.0.1 -p "$POSTGRES_PORT" -U novashop_dbt -d novashop_olap -v ON_ERROR_STOP=1 -f sql/verify_warehouse.sql ;;
+  warehouse-test) .venv/bin/python -m pytest tests/test_warehouse.py -q ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test}" ;;
 esac

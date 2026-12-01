@@ -20,7 +20,7 @@ COLUMNS={
  'produits':['produit_id','libelle','categorie_id','prix','updated_at'],
  'ventes':['vente_id','date_vente','client_id','produit_id','quantite','montant'],
 }
-LOG_COLUMNS=['date_traitement','pipeline','etape','fichier_entree','cible','heure_debut','heure_fin','duree_s','lignes_traitees','lignes_rejetees','statut','message']
+from journal import log_entry, LOG_COLUMNS
 
 def now():return datetime.now(timezone.utc)
 
@@ -100,14 +100,6 @@ def load_row(conn,table,row):
  conn.execute(query,tuple(row[k] for k in columns))
  return 'mises_a_jour' if before else 'inserees'
 
-def log_entry(path,table,lot,start,status,count,rejected,message,database):
- end=now();path.parent.mkdir(parents=True,exist_ok=True)
- record=[end.isoformat(),'novashop_csv_oltp','load_'+table,f'sources/lot{lot}/{table}.csv',database+'.'+table,start.isoformat(),end.isoformat(),round((end-start).total_seconds(),6),count,rejected,status,json.dumps(message,ensure_ascii=False)]
- exists=path.exists() and path.stat().st_size>0
- with path.open('a',encoding='utf-8',newline='') as stream:
-  writer=csv.writer(stream)
-  if not exists:writer.writerow(LOG_COLUMNS)
-  writer.writerow(record)
 
 def run(lot,database='novashop_oltp',source_root=None,log_path=None,reject_dir=None):
  if lot not in (1,2):raise ValueError('lot attendu : 1 ou 2')

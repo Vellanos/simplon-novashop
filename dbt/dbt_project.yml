@@ -4,3 +4,10 @@ config-version: 2
 profile: novashop
 model-paths: [models]
 clean-targets: [target, dbt_packages]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+macro-paths: [macros]
+models:
+  novashop:
+    +schema: marts
+    +materialized: table

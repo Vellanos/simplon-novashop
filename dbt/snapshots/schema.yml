@@ -1,0 +1,20 @@
+version: 2
+snapshots:
+  - name: snap_clients
+    description: Historique natif dbt des huit attributs métier clients, stratégie check ; aucune détection des suppressions.
+    columns:
+      - name: dbt_scd_id
+        description: Identifiant natif stable de version, réutilisé comme client_sk.
+      - name: dbt_valid_from
+        description: Début de validité observé lors de la capture dbt.
+      - name: dbt_valid_to
+        description: Fin exclusive de validité ; NULL pour la version courante.
+  - name: snap_produits
+    description: Historique natif des libellés, catégories et prix produits ; métadonnées techniques exclues.
+    columns:
+      - name: dbt_scd_id
+        description: Identifiant natif stable de version, réutilisé comme produit_sk.
+      - name: dbt_valid_from
+        description: Début de validité observé lors de la capture dbt.
+      - name: dbt_valid_to
+        description: Fin exclusive de validité ; NULL pour la version courante.

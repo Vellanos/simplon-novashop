@@ -7,6 +7,6 @@ novashop:
       port: "{{ env_var('POSTGRES_PORT') | int }}"
       user: novashop_dbt
       password: "{{ env_var('DBT_PASSWORD') }}"
-      dbname: novashop_olap
+      dbname: "{{ env_var('DBT_DATABASE', 'novashop_olap') }}"
       schema: public
       threads: 2

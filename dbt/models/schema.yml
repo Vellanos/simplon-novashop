@@ -1,0 +1,130 @@
+version: 2
+models:
+  - name: dim_client
+    description: Versions SCD2 des clients ; clé native dbt stable par version.
+    columns:
+      - name: client_sk
+        description: client sk
+        data_tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: client id
+        data_tests:
+          - not_null
+      - name: date_debut_validite
+        description: date debut validite
+        data_tests:
+          - not_null
+      - name: est_courant
+        description: est courant
+        data_tests:
+          - not_null
+  - name: dim_produit
+    description: Versions SCD2 des produits et relation vers la catégorie SCD1.
+    columns:
+      - name: produit_sk
+        description: produit sk
+        data_tests:
+          - not_null
+          - unique
+      - name: produit_id
+        description: produit id
+        data_tests:
+          - not_null
+      - name: categorie_id
+        description: categorie id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_categorie')
+                field: categorie_id
+      - name: date_debut_validite
+        description: date debut validite
+        data_tests:
+          - not_null
+      - name: est_courant
+        description: est courant
+        data_tests:
+          - not_null
+  - name: dim_categorie
+    description: Dernier libellé de chaque catégorie, sans historique.
+    columns:
+      - name: categorie_id
+        description: categorie id
+        data_tests:
+          - not_null
+          - unique
+      - name: libelle
+        description: libelle
+        data_tests:
+          - not_null
+  - name: dim_date
+    description: Calendrier journalier borné par les ventes ; vide sans vente.
+    columns:
+      - name: date_id
+        description: date id
+        data_tests:
+          - not_null
+          - unique
+      - name: date_complete
+        description: date complete
+        data_tests:
+          - not_null
+      - name: annee
+        description: annee
+        data_tests:
+          - not_null
+      - name: trimestre
+        description: trimestre
+        data_tests:
+          - not_null
+      - name: mois
+        description: mois
+        data_tests:
+          - not_null
+      - name: jour_semaine
+        description: jour semaine
+        data_tests:
+          - not_null
+  - name: fct_ventes
+    description: Une vente par identifiant ; rattachement aux versions courantes lors de la première insertion.
+    columns:
+      - name: vente_id
+        description: vente id
+        data_tests:
+          - not_null
+          - unique
+      - name: client_sk
+        description: client sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: client_sk
+      - name: produit_sk
+        description: produit sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produit')
+                field: produit_sk
+      - name: date_id
+        description: date id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: quantite
+        description: quantite
+        data_tests:
+          - not_null
+      - name: montant
+        description: montant
+        data_tests:
+          - not_null

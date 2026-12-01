@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: staging
+    schema: staging
+    description: État cohérent des quatre tables PostgreSQL OLTP, rafraîchi transactionnellement.
+    tables:
+      - name: clients
+        description: Clients nettoyés ; téléphone facultatif et codes postaux textuels.
+      - name: categories
+        description: Libellés actuels des catégories.
+      - name: produits
+        description: Produits et prix décimaux courants.
+      - name: ventes
+        description: Ventes immuables présentes dans l’OLTP.
