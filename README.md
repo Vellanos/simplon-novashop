@@ -108,3 +108,16 @@ scripts/novashop dbt-docs
 ```
 
 La génération de documentation et la consultation locale du lineage suivent les commandes du [modèle OLAP](docs/modele_olap.md). Les captures de preuve, journaux et artefacts restent locaux ; aucun full-refresh n’est nécessaire.
+
+## Airflow et notifications
+
+Le DAG `novashop_pipeline` orchestre les commandes existantes chaque jour à 8 h Europe/Paris, avec suivi persistant des lots et reprise après échec.
+
+```bash
+scripts/novashop airflow-check
+scripts/novashop airflow-cli dags trigger novashop_pipeline
+scripts/novashop airflow-cli dags trigger novashop_pipeline --conf '{"replay_lot":2}'
+scripts/novashop airflow-demo
+```
+
+Les procédures d’initialisation, lancement, journalisation, démonstration d’échec et configuration Slack figurent dans [orchestration.md](docs/orchestration.md). Le webhook reste local ; sans configuration, les tests simulés sont disponibles mais la réception réelle reste à vérifier. Les traitements planifiés nécessitent Windows, WSL, Docker et les composants Airflow en fonctionnement.

@@ -54,6 +54,13 @@ case "${1:-help}" in
   warehouse-test) .venv/bin/python -m pytest tests/test_warehouse.py -q ;;
   history-verify) PGPASSWORD="$DBT_PASSWORD" psql -h 127.0.0.1 -p "$POSTGRES_PORT" -U novashop_dbt -d novashop_olap -v ON_ERROR_STOP=1 -f sql/verify_history.sql ;;
   history-compare) .venv/bin/python scripts/validate_history.py compare ;;
+  lot-init) .venv/bin/python src/orchestration.py init ;;
+  lot-detect) shift; .venv/bin/python src/orchestration.py detect "$@" ;;
+  lot-validate) shift; .venv/bin/python src/orchestration.py validate "$@" ;;
+  airflow-demo-command) .venv/bin/python src/orchestration.py demo ;;
+  airflow-cli) shift; airflow/.venv/bin/airflow "$@" ;;
+  airflow-check) airflow/.venv/bin/python -B scripts/check_dags.py ;;
+  airflow-demo) airflow/.venv/bin/airflow dags trigger novashop_error_demo ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare|lot-init|lot-detect|lot-validate|airflow-cli|airflow-check|airflow-demo}" ;;
 esac

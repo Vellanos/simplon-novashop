@@ -5,7 +5,7 @@ from pathlib import Path
 import secrets
 
 root = Path(__file__).resolve().parents[1]
-values = {"POSTGRES_USER": "novashop_admin", "POSTGRES_PORT": "5433", "AIRFLOW_PORT": "8081"}
+values = {"POSTGRES_USER": "novashop_admin", "POSTGRES_PORT": "5433", "AIRFLOW_PORT": "8081", "SLACK_WEBHOOK_URL": ""}
 for key in ["POSTGRES_PASSWORD", "ETL_PASSWORD", "DBT_PASSWORD", "AIRFLOW_PASSWORD", "AIRFLOW_JWT_SECRET"]:
     values[key] = secrets.token_hex(32)
 values["AIRFLOW_FERNET_KEY"] = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()

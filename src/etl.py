@@ -102,7 +102,7 @@ def load_row(conn,table,row):
 
 
 def run(lot,database='novashop_oltp',source_root=None,log_path=None,reject_dir=None):
- if lot not in (1,2):raise ValueError('lot attendu : 1 ou 2')
+ if type(lot) is not int or lot<1:raise ValueError('lot entier positif attendu')
  source_root=Path(source_root or ROOT/'sources');log_path=Path(log_path or ROOT/'logs/etl_log.csv');reject_dir=Path(reject_dir or ROOT/'rejects')
  run_id=now().strftime('%Y%m%dT%H%M%S%f')+'_'+uuid.uuid4().hex[:8];results={}
  start_connection=now()
@@ -143,8 +143,11 @@ def run(lot,database='novashop_oltp',source_root=None,log_path=None,reject_dir=N
  return results
 
 if __name__=='__main__':
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('lot',type=int,choices=[1,2]);args=parser.parse_args()
- try:print(json.dumps(run(args.lot),ensure_ascii=False))
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('lot',type=int);args=parser.parse_args()
+ try:
+  from lots import guard
+  guard(args.lot)
+  print(json.dumps(run(args.lot),ensure_ascii=False))
  except Exception:
   print('Échec ETL ; consulter le journal sans identifiants de connexion.')
   raise SystemExit(1)
