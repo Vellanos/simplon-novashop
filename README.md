@@ -45,3 +45,7 @@ Les CSV sources originaux ne doivent jamais être modifiés. Les données métie
 Les scripts SQL d'initialisation ne s'exécutent que sur un volume neuf. Modifier `.env` ne change pas les mots de passe déjà enregistrés dans PostgreSQL. Ne pas supprimer le volume pour appliquer une modification de configuration.
 
 cron, les clients PostgreSQL natifs, `.pgpass`, les sauvegardes, Slack, les modèles métier et le dashboard seront configurés aux étapes suivantes. WSL et Docker doivent rester actifs pour les services locaux.
+
+## Contrôle des secrets avant commit
+
+Installer le contrôle local avec `python3 scripts/install_security.py`, puis exécuter `python3 scripts/check_git.py`. Le hook analyse l'index avec Gitleaks et les règles locales, sans afficher de valeurs sensibles. L'audit historique utilise `python3 scripts/check_git.py --history`. La procédure et ses limites figurent dans [la documentation de sécurité](docs/securite_git.md).
