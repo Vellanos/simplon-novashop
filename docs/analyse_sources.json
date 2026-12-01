@@ -1,0 +1,828 @@
+{
+  "fichiers": {
+    "lot1/clients": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "client_id",
+        "nom",
+        "prenom",
+        "email",
+        "telephone",
+        "adresse",
+        "ville",
+        "code_postal",
+        "date_naissance",
+        "updated_at"
+      ],
+      "lignes": 502,
+      "cles_uniques": 500,
+      "doublons_exacts_excedentaires": 2,
+      "doublons_cles_excedentaires": 2,
+      "cles_dupliquees": {
+        "5": 2,
+        "250": 2
+      },
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "client_id": 0,
+        "nom": 0,
+        "prenom": 0,
+        "email": 0,
+        "telephone": 10,
+        "adresse": 0,
+        "ville": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "client_id": 3,
+        "nom": 8,
+        "prenom": 9,
+        "email": 33,
+        "telephone": 14,
+        "adresse": 24,
+        "ville": 11,
+        "code_postal": 5,
+        "date_naissance": 10,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "client_id": 0,
+        "nom": 0,
+        "prenom": 0,
+        "email": 0,
+        "telephone": 0,
+        "adresse": 0,
+        "ville": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "client_id": 0,
+        "email": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "nom": {
+          "mixte": 502
+        },
+        "prenom": {
+          "mixte": 502
+        },
+        "email": {
+          "minuscules": 502
+        },
+        "ville": {
+          "mixte": 502
+        }
+      },
+      "plage_client_id": [
+        1,
+        500
+      ],
+      "codes_postaux_zero_initial": 37,
+      "format_date_naissance": [
+        "ISO date"
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ],
+      "emails_dupliques_normalises": 0
+    },
+    "lot1/categories": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "categorie_id",
+        "libelle",
+        "updated_at"
+      ],
+      "lignes": 8,
+      "cles_uniques": 8,
+      "doublons_exacts_excedentaires": 0,
+      "doublons_cles_excedentaires": 0,
+      "cles_dupliquees": {},
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "categorie_id": 0,
+        "libelle": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "categorie_id": 1,
+        "libelle": 15,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "categorie_id": 0,
+        "libelle": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "categorie_id": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "libelle": {
+          "mixte": 8
+        }
+      },
+      "plage_categorie_id": [
+        1,
+        8
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ]
+    },
+    "lot1/produits": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "produit_id",
+        "libelle",
+        "categorie_id",
+        "prix",
+        "updated_at"
+      ],
+      "lignes": 80,
+      "cles_uniques": 80,
+      "doublons_exacts_excedentaires": 0,
+      "doublons_cles_excedentaires": 0,
+      "cles_dupliquees": {},
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "produit_id": 0,
+        "libelle": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "produit_id": 2,
+        "libelle": 22,
+        "categorie_id": 1,
+        "prix": 6,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "produit_id": 0,
+        "libelle": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "produit_id": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "libelle": {
+          "mixte": 80
+        }
+      },
+      "plage_produit_id": [
+        1,
+        80
+      ],
+      "plage_categorie_id": [
+        1,
+        8
+      ],
+      "plage_prix": [
+        "10.43",
+        "137.13"
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ],
+      "fk_categories_absentes": 0
+    },
+    "lot2/clients": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "client_id",
+        "nom",
+        "prenom",
+        "email",
+        "telephone",
+        "adresse",
+        "ville",
+        "code_postal",
+        "date_naissance",
+        "updated_at"
+      ],
+      "lignes": 553,
+      "cles_uniques": 550,
+      "doublons_exacts_excedentaires": 3,
+      "doublons_cles_excedentaires": 3,
+      "cles_dupliquees": {
+        "33": 2,
+        "520": 2,
+        "410": 2
+      },
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "client_id": 0,
+        "nom": 0,
+        "prenom": 0,
+        "email": 0,
+        "telephone": 10,
+        "adresse": 0,
+        "ville": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "client_id": 3,
+        "nom": 8,
+        "prenom": 9,
+        "email": 33,
+        "telephone": 14,
+        "adresse": 24,
+        "ville": 11,
+        "code_postal": 5,
+        "date_naissance": 10,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "client_id": 0,
+        "nom": 0,
+        "prenom": 0,
+        "email": 0,
+        "telephone": 0,
+        "adresse": 0,
+        "ville": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "client_id": 0,
+        "email": 0,
+        "code_postal": 0,
+        "date_naissance": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "nom": {
+          "mixte": 553
+        },
+        "prenom": {
+          "mixte": 553
+        },
+        "email": {
+          "majuscules": 10,
+          "minuscules": 543
+        },
+        "ville": {
+          "mixte": 553
+        }
+      },
+      "plage_client_id": [
+        1,
+        550
+      ],
+      "codes_postaux_zero_initial": 39,
+      "format_date_naissance": [
+        "ISO date"
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ],
+      "emails_dupliques_normalises": 0
+    },
+    "lot2/categories": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "categorie_id",
+        "libelle",
+        "updated_at"
+      ],
+      "lignes": 9,
+      "cles_uniques": 9,
+      "doublons_exacts_excedentaires": 0,
+      "doublons_cles_excedentaires": 0,
+      "cles_dupliquees": {},
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "categorie_id": 0,
+        "libelle": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "categorie_id": 1,
+        "libelle": 16,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "categorie_id": 0,
+        "libelle": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "categorie_id": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "libelle": {
+          "mixte": 9
+        }
+      },
+      "plage_categorie_id": [
+        1,
+        9
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ]
+    },
+    "lot2/produits": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "produit_id",
+        "libelle",
+        "categorie_id",
+        "prix",
+        "updated_at"
+      ],
+      "lignes": 85,
+      "cles_uniques": 85,
+      "doublons_exacts_excedentaires": 0,
+      "doublons_cles_excedentaires": 0,
+      "cles_dupliquees": {},
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "produit_id": 0,
+        "libelle": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "longueurs_max": {
+        "produit_id": 2,
+        "libelle": 23,
+        "categorie_id": 1,
+        "prix": 6,
+        "updated_at": 19
+      },
+      "espaces_a_normaliser": {
+        "produit_id": 0,
+        "libelle": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "formats_invalides": {
+        "produit_id": 0,
+        "categorie_id": 0,
+        "prix": 0,
+        "updated_at": 0
+      },
+      "casse": {
+        "libelle": {
+          "mixte": 85
+        }
+      },
+      "plage_produit_id": [
+        1,
+        85
+      ],
+      "plage_categorie_id": [
+        1,
+        9
+      ],
+      "plage_prix": [
+        "9.9",
+        "137.13"
+      ],
+      "format_updated_at": [
+        "ISO horodatage sans fuseau"
+      ],
+      "fk_categories_absentes": 0
+    },
+    "lot2/ventes": {
+      "encodage": "utf-8",
+      "separateur": ",",
+      "colonnes": [
+        "vente_id",
+        "date_vente",
+        "client_id",
+        "produit_id",
+        "quantite",
+        "montant"
+      ],
+      "lignes": 5000,
+      "cles_uniques": 5000,
+      "doublons_exacts_excedentaires": 0,
+      "doublons_cles_excedentaires": 0,
+      "cles_dupliquees": {},
+      "doublons_metier_conflictuels": [],
+      "manquants": {
+        "vente_id": 0,
+        "date_vente": 0,
+        "client_id": 0,
+        "produit_id": 0,
+        "quantite": 0,
+        "montant": 0
+      },
+      "longueurs_max": {
+        "vente_id": 4,
+        "date_vente": 10,
+        "client_id": 3,
+        "produit_id": 2,
+        "quantite": 1,
+        "montant": 6
+      },
+      "espaces_a_normaliser": {
+        "vente_id": 0,
+        "date_vente": 0,
+        "client_id": 0,
+        "produit_id": 0,
+        "quantite": 0,
+        "montant": 0
+      },
+      "formats_invalides": {
+        "vente_id": 0,
+        "date_vente": 0,
+        "client_id": 0,
+        "produit_id": 0,
+        "quantite": 0,
+        "montant": 0
+      },
+      "casse": {},
+      "plage_vente_id": [
+        1,
+        5000
+      ],
+      "format_date_vente": [
+        "ISO date"
+      ],
+      "plage_client_id": [
+        1,
+        550
+      ],
+      "plage_produit_id": [
+        1,
+        85
+      ],
+      "plage_quantite": [
+        1,
+        4
+      ],
+      "plage_montant": [
+        "9.9",
+        "548.52"
+      ],
+      "fk_clients_absentes": 0,
+      "fk_produits_absentes": 0,
+      "montants_incoherents": 0
+    }
+  },
+  "comparaison": {
+    "clients": {
+      "nouveaux": [
+        "501",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510",
+        "511",
+        "512",
+        "513",
+        "514",
+        "515",
+        "516",
+        "517",
+        "518",
+        "519",
+        "520",
+        "521",
+        "522",
+        "523",
+        "524",
+        "525",
+        "526",
+        "527",
+        "528",
+        "529",
+        "530",
+        "531",
+        "532",
+        "533",
+        "534",
+        "535",
+        "536",
+        "537",
+        "538",
+        "539",
+        "540",
+        "541",
+        "542",
+        "543",
+        "544",
+        "545",
+        "546",
+        "547",
+        "548",
+        "549",
+        "550"
+      ],
+      "supprimes": [],
+      "modifications_par_champ": {
+        "nom": [
+          "14",
+          "150",
+          "233",
+          "361",
+          "77"
+        ],
+        "prenom": [],
+        "email": [],
+        "telephone": [],
+        "adresse": [
+          "108",
+          "132",
+          "134",
+          "136",
+          "144",
+          "148",
+          "165",
+          "189",
+          "191",
+          "196",
+          "207",
+          "213",
+          "220",
+          "222",
+          "271",
+          "272",
+          "279",
+          "283",
+          "294",
+          "3",
+          "300",
+          "304",
+          "311",
+          "318",
+          "338",
+          "340",
+          "353",
+          "357",
+          "369",
+          "386",
+          "392",
+          "4",
+          "410",
+          "417",
+          "443",
+          "454",
+          "56",
+          "62",
+          "82",
+          "99"
+        ],
+        "ville": [
+          "108",
+          "132",
+          "134",
+          "136",
+          "144",
+          "148",
+          "165",
+          "189",
+          "191",
+          "196",
+          "207",
+          "220",
+          "222",
+          "271",
+          "272",
+          "279",
+          "283",
+          "294",
+          "3",
+          "300",
+          "304",
+          "311",
+          "318",
+          "338",
+          "340",
+          "353",
+          "357",
+          "369",
+          "386",
+          "392",
+          "4",
+          "410",
+          "417",
+          "443",
+          "454",
+          "56",
+          "62",
+          "82",
+          "99"
+        ],
+        "code_postal": [
+          "108",
+          "132",
+          "134",
+          "136",
+          "144",
+          "148",
+          "165",
+          "189",
+          "191",
+          "196",
+          "207",
+          "220",
+          "222",
+          "271",
+          "272",
+          "279",
+          "283",
+          "294",
+          "3",
+          "300",
+          "304",
+          "311",
+          "318",
+          "338",
+          "340",
+          "353",
+          "357",
+          "369",
+          "386",
+          "392",
+          "4",
+          "410",
+          "417",
+          "443",
+          "454",
+          "56",
+          "62",
+          "82",
+          "99"
+        ],
+        "date_naissance": []
+      },
+      "modifies_metier": [
+        "108",
+        "132",
+        "134",
+        "136",
+        "14",
+        "144",
+        "148",
+        "150",
+        "165",
+        "189",
+        "191",
+        "196",
+        "207",
+        "213",
+        "220",
+        "222",
+        "233",
+        "271",
+        "272",
+        "279",
+        "283",
+        "294",
+        "3",
+        "300",
+        "304",
+        "311",
+        "318",
+        "338",
+        "340",
+        "353",
+        "357",
+        "361",
+        "369",
+        "386",
+        "392",
+        "4",
+        "410",
+        "417",
+        "443",
+        "454",
+        "56",
+        "62",
+        "77",
+        "82",
+        "99"
+      ],
+      "horodatage_sans_modification_metier": 0,
+      "presentation_sans_modification_metier": 9
+    },
+    "categories": {
+      "nouveaux": [
+        "9"
+      ],
+      "supprimes": [],
+      "modifications_par_champ": {
+        "libelle": [
+          "7"
+        ]
+      },
+      "modifies_metier": [
+        "7"
+      ],
+      "horodatage_sans_modification_metier": 0,
+      "presentation_sans_modification_metier": 0
+    },
+    "produits": {
+      "nouveaux": [
+        "81",
+        "82",
+        "83",
+        "84",
+        "85"
+      ],
+      "supprimes": [],
+      "modifications_par_champ": {
+        "libelle": [],
+        "categorie_id": [
+          "12",
+          "16",
+          "21",
+          "33",
+          "37",
+          "43",
+          "49",
+          "61",
+          "63",
+          "69"
+        ],
+        "prix": []
+      },
+      "modifies_metier": [
+        "12",
+        "16",
+        "21",
+        "33",
+        "37",
+        "43",
+        "49",
+        "61",
+        "63",
+        "69"
+      ],
+      "horodatage_sans_modification_metier": 0,
+      "presentation_sans_modification_metier": 0
+    }
+  },
+  "references": {},
+  "dates_ventes": {
+    "min": "2024-01-15",
+    "max": "2025-10-30",
+    "dim_date_jours_inclusifs": 655
+  },
+  "changements_synthetiques": {
+    "nouveaux_clients": 50,
+    "changements_adresse": 40,
+    "corrections_noms": 5,
+    "chevauchement_adresse_nom": 0,
+    "nouvelles_categories": 1,
+    "categories_renommees": 1,
+    "nouveaux_produits": 5,
+    "produits_recategorises": 10,
+    "prix_modifies": 0
+  },
+  "projections_olap": {
+    "dim_client": [
+      500,
+      595
+    ],
+    "dim_produit": [
+      80,
+      95
+    ],
+    "dim_categorie": [
+      8,
+      9
+    ],
+    "fct_ventes": [
+      0,
+      5000
+    ]
+  },
+  "ecarts_references": []
+}

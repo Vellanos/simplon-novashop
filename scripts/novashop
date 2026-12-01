@@ -37,6 +37,10 @@ case "${1:-help}" in
   airflow-stop) .venv/bin/python scripts/airflow_services.py stop ;;
   stop) .venv/bin/python scripts/airflow_services.py stop; docker compose stop postgres ;;
   dbt-debug) (cd dbt && .venv/bin/dbt debug) ;;
+  oltp-schema) .venv/bin/python scripts/apply_oltp.py ;;
+  oltp-verify) PGPASSWORD="$ETL_PASSWORD" psql -h 127.0.0.1 -p "$POSTGRES_PORT" -U novashop_etl -d novashop_oltp -v ON_ERROR_STOP=1 -f sql/verify_oltp.sql ;;
+  oltp-test) .venv/bin/python -m pytest tests/test_oltp.py -q ;;
+  analyse-sources) .venv/bin/python scripts/analyse_sources.py ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources}" ;;
 esac

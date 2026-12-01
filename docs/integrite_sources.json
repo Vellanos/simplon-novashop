@@ -1,0 +1,37 @@
+[
+  {
+    "fichier": "sources/lot1/clients.csv",
+    "octets": 63905,
+    "sha256": "9b4fbf3bb2127d37b3ebbabe15c50e9fc695d71b186c4508863a542bfdbab7ec"
+  },
+  {
+    "fichier": "sources/lot1/categories.csv",
+    "octets": 307,
+    "sha256": "d4c5cb671cc0191c341cd23e8321f678b7fb1d3e3727424d885c085011d2258c"
+  },
+  {
+    "fichier": "sources/lot1/produits.csv",
+    "octets": 3813,
+    "sha256": "75c4fdacb57c71416a744b551fae1b0cb201b7c2f10a9ae41563cb616f1f5a24"
+  },
+  {
+    "fichier": "sources/lot2/clients.csv",
+    "octets": 70407,
+    "sha256": "ca408ecc20a8d5c56656a3eb078028902ce1ff8f5d5f44964a7aa602cebfca7c"
+  },
+  {
+    "fichier": "sources/lot2/categories.csv",
+    "octets": 348,
+    "sha256": "d8909e929179293abf57f2e7ae5984a61a62538f2a2ace03be802f2815498379"
+  },
+  {
+    "fichier": "sources/lot2/produits.csv",
+    "octets": 4050,
+    "sha256": "741afce39c9b7aeff421ed28e465695b1cafc85b959e6ff073c56205d30ea3e9"
+  },
+  {
+    "fichier": "sources/lot2/ventes.csv",
+    "octets": 159440,
+    "sha256": "925d112824539f342b8a333a336aec5e7f386c6275145ef790cae529744d030e"
+  }
+]
