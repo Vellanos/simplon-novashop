@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"
+export PATH="$HOME/.local/bin:$PATH"
+if [[ ! -f .env ]]; then echo "Créer .env à partir de .env.example avec des secrets locaux." >&2; exit 1; fi
+set -a
+source .env
+set +a
+export AIRFLOW_HOME="$ROOT/.local/airflow"
+export AIRFLOW__CORE__DAGS_FOLDER="$ROOT/airflow/dags"
+export AIRFLOW__CORE__EXECUTOR=LocalExecutor
+export AIRFLOW__CORE__PARALLELISM=2
+export AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG=2
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export AIRFLOW__CORE__FERNET_KEY="$AIRFLOW_FERNET_KEY"
+export AIRFLOW__DATABASE__SQL_ALCHEMY_CONN="postgresql+psycopg2://novashop_airflow:${AIRFLOW_PASSWORD}@127.0.0.1:${POSTGRES_PORT}/airflow_meta"
+export AIRFLOW__API_AUTH__JWT_SECRET="$AIRFLOW_JWT_SECRET"
+export AIRFLOW__CORE__EXECUTION_API_SERVER_URL="http://127.0.0.1:${AIRFLOW_PORT}/execution/"
+export AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS=admin:admin
+export DBT_SEND_ANONYMOUS_USAGE_STATS=false
+export DBT_PROFILES_DIR="$ROOT/dbt"
+export NOVASHOP_ROOT="$ROOT"
+mkdir -p .local/airflow logs
+chmod 700 .local .local/airflow logs
+case "${1:-help}" in
+  install)
+    uv sync --frozen
+    (cd dbt && uv sync --frozen)
+    (cd airflow && uv sync --frozen)
+    ;;
+  postgres-start) docker compose config --quiet; docker compose up -d --wait postgres ;;
+  airflow-init) airflow/.venv/bin/airflow db migrate ;;
+  airflow-start) .venv/bin/python scripts/airflow_services.py start ;;
+  airflow-stop) .venv/bin/python scripts/airflow_services.py stop ;;
+  stop) .venv/bin/python scripts/airflow_services.py stop; docker compose stop postgres ;;
+  dbt-debug) (cd dbt && .venv/bin/dbt debug) ;;
+  check) .venv/bin/python scripts/check_connections.py ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check}" ;;
+esac

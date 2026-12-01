@@ -1,0 +1,6 @@
+name: novashop
+version: '0.1.0'
+config-version: 2
+profile: novashop
+model-paths: [models]
+clean-targets: [target, dbt_packages]

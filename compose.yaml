@@ -1,0 +1,26 @@
+name: simplon-novashop
+services:
+  postgres:
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      POSTGRES_DB: postgres
+      ETL_PASSWORD: ${ETL_PASSWORD:?required}
+      DBT_PASSWORD: ${DBT_PASSWORD:?required}
+      AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:?required}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [novashop]
+volumes:
+  postgres_data:
+networks:
+  novashop:
