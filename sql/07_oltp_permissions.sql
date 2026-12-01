@@ -1,0 +1,6 @@
+REVOKE ALL ON SCHEMA public FROM PUBLIC, analyst, nova_demo_bob;
+GRANT USAGE, CREATE ON SCHEMA public TO engineer;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO engineer;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO engineer;
+ALTER DEFAULT PRIVILEGES FOR ROLE novashop_etl, engineer, nova_demo_alice IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO engineer;
+ALTER DEFAULT PRIVILEGES FOR ROLE novashop_etl, engineer, nova_demo_alice IN SCHEMA public GRANT ALL PRIVILEGES ON SEQUENCES TO engineer;

@@ -61,6 +61,11 @@ case "${1:-help}" in
   airflow-cli) shift; airflow/.venv/bin/airflow "$@" ;;
   airflow-check) airflow/.venv/bin/python -B scripts/check_dags.py ;;
   airflow-demo) airflow/.venv/bin/airflow dags trigger novashop_error_demo ;;
+  roles-setup) .venv/bin/python scripts/database_roles.py setup ;;
+  roles-test) .venv/bin/python -m pytest tests/test_database_roles.py -q ;;
+  role-psql) shift; .venv/bin/python scripts/database_roles.py psql "$@" ;;
+  roles-verify) .venv/bin/python scripts/database_roles.py verify ;;
+  roles-demo) .venv/bin/python scripts/database_roles.py demo ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare|lot-init|lot-detect|lot-validate|airflow-cli|airflow-check|airflow-demo}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare|lot-init|lot-detect|lot-validate|airflow-cli|airflow-check|airflow-demo|roles-setup|roles-test|role-psql|roles-verify|roles-demo}" ;;
 esac

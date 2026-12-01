@@ -121,3 +121,14 @@ scripts/novashop airflow-demo
 ```
 
 Les procédures d’initialisation, lancement, journalisation, démonstration d’échec et configuration Slack figurent dans [orchestration.md](docs/orchestration.md). Le webhook reste local ; sans configuration, les tests simulés sont disponibles mais la réception réelle reste à vérifier. Les traitements planifiés nécessitent Windows, WSL, Docker et les composants Airflow en fonctionnement.
+
+## Accès PostgreSQL métier
+
+```bash
+scripts/novashop roles-setup
+scripts/novashop roles-test
+scripts/novashop roles-demo
+scripts/novashop role-psql --role analyst --database novashop_olap
+```
+
+Engineer administre les objets des deux bases métier par héritage des propriétaires ; analyst lit uniquement OLAP. Les groupes sont NOLOGIN, les comptes de démonstration et secrets locaux sont distincts des comptes techniques. La [matrice des permissions](docs/roles_et_permissions.md) décrit les propriétaires, droits futurs, contrôles et procédures de démonstration.
