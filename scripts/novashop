@@ -41,6 +41,8 @@ case "${1:-help}" in
   oltp-verify) PGPASSWORD="$ETL_PASSWORD" psql -h 127.0.0.1 -p "$POSTGRES_PORT" -U novashop_etl -d novashop_oltp -v ON_ERROR_STOP=1 -f sql/verify_oltp.sql ;;
   oltp-test) .venv/bin/python -m pytest tests/test_oltp.py -q ;;
   analyse-sources) .venv/bin/python scripts/analyse_sources.py ;;
+  etl) .venv/bin/python src/etl.py "${2:?lot requis}" ;;
+  etl-test) .venv/bin/python -m pytest tests/test_etl.py -q ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test}" ;;
 esac

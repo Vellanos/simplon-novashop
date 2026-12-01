@@ -63,3 +63,22 @@ L’analyse produit une [synthèse](docs/analyse_sources.md) et un rapport déta
 ## Contrôle des secrets avant commit
 
 Installer le contrôle local avec `python3 scripts/install_security.py`, puis exécuter `python3 scripts/check_git.py`. Le hook analyse l'index avec Gitleaks et les règles locales, sans afficher de valeurs sensibles. L'audit historique utilise `python3 scripts/check_git.py --history`. La procédure et ses limites figurent dans [la documentation de sécurité](docs/securite_git.md).
+
+## ETL CSV vers OLTP
+
+```bash
+scripts/novashop etl-test  # bases temporaires isolées, supprimées après les tests
+scripts/novashop etl 1    # chargement de l’état initial métier
+```
+
+L’ETL accepte les lots 1 et 2, dans l’ordre catégories → clients → produits → ventes. Le lot 2 reste réservé aux tests isolés à cette étape ; ne pas le charger dans la base métier avant l’initialisation des snapshots. Les sources sont lues en texte avec pandas après validation stricte de leur structure CSV, sans transformation des originaux.
+
+Les noms sont nettoyés et mis en majuscules, les prénoms avec une initiale majuscule, les emails en minuscules. Téléphone vide → NULL ; code postal textuel de cinq chiffres ; dates et updated_at convertis sans remplacer l’horodatage source. Les calculs monétaires utilisent Decimal et une tolérance absolue de 0,01. Les dates de vente futures, prix non positifs, quantités non entières ou non positives, et références absentes sont rejetés individuellement.
+
+Les lignes invalides sont écartées avant dédoublonnage des lignes valides. La ligne au updated_at le plus récent est retenue ; à égalité, la dernière position du CSV gagne. La même règle déterministe s’applique aux autres entités ; les ventes sans updated_at conservent la dernière position. Les compteurs distinguent invalides, doublons, insertions, mises à jour et lignes inchangées. Une vente déjà chargée est toujours ignorée. Les clients, catégories et produits inchangés ne sont pas réécrits, y compris leur date_traitement. Aucun élément absent du lot n’est supprimé.
+
+Une transaction est validée par fichier ; une erreur technique annule le fichier courant, est journalisée sans détails de connexion et provoque un échec non nul. Les fichiers antérieurs validés restent chargés : la relance idempotente permet la reprise. Un fichier obligatoire absent ou mal structuré est bloquant. L’absence de ventes.csv au lot 1 est normale et produit un statut skip.
+
+Les rejets individuels conservent les champs source et leur motif dans `rejects/lotN_table_execution.jsonl`. Les noms d’exécution sont uniques ; les exécutions précédentes ne sont pas écrasées. Ces fichiers restent locaux. Les tests emploient leurs propres journaux et rejets ; leur synthèse locale figure dans `.local/etl-tests/`.
+
+`logs/etl_log.csv` est un journal append-only à une entrée par fichier et étape. Colonnes : date_traitement, pipeline, etape, fichier_entree, cible, heure_debut, heure_fin, duree_s, lignes_traitees, lignes_rejetees, statut, message. Les heures sont en UTC, la durée en secondes et les chemins source relatifs. lignes_traitees compte toutes les lignes lues ; lignes_rejetees compte uniquement les invalides, sans les doublons. Les autres compteurs et l’identifiant d’exécution sont dans message. Statuts : ok, skip, error. Les identifiants `novashop_csv_oltp` et `load_categories`, `load_clients`, `load_produits`, `load_ventes` sont réutilisables par l’orchestrateur futur.
