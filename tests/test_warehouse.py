@@ -69,6 +69,7 @@ def test_dbt_stability_and_immutable_facts(databases,tmp_path):
  with w.connect(target,'novashop_dbt') as conn:
   initial=conn.execute('SELECT * FROM marts.fct_ventes ORDER BY vente_id').fetchall()
   versions=conn.execute('SELECT * FROM snapshots.snap_clients ORDER BY dbt_scd_id').fetchall()
+  product_versions=conn.execute('SELECT * FROM snapshots.snap_produits ORDER BY dbt_scd_id').fetchall()
   assert conn.execute('SELECT count(*) FROM marts.dim_date').fetchone()[0]==1
   assert conn.execute('SELECT count(*) FROM marts.fct_ventes f JOIN marts.dim_client d USING(client_sk) WHERE d.est_courant').fetchone()[0]==1
  # Les seules métadonnées source ne doivent pas déclencher une nouvelle version.
@@ -78,10 +79,11 @@ def test_dbt_stability_and_immutable_facts(databases,tmp_path):
  w.pipeline(source,target,log,artifacts)
  with w.connect(target,'novashop_dbt') as conn:
   assert conn.execute('SELECT * FROM snapshots.snap_clients ORDER BY dbt_scd_id').fetchall()==versions
+  assert conn.execute('SELECT * FROM snapshots.snap_produits ORDER BY dbt_scd_id').fetchall()==product_versions
   assert conn.execute('SELECT * FROM marts.fct_ventes ORDER BY vente_id').fetchall()==initial
  with w.connect(source) as conn:
   conn.execute("UPDATE clients SET adresse='Autre adresse'")
-  conn.execute("UPDATE produits SET libelle='Autre produit'")
+  conn.execute('UPDATE produits SET prix=13.25')
   conn.execute("UPDATE categories SET libelle='Libellé actuel'")
   conn.execute('UPDATE ventes SET montant=99 WHERE vente_id=1')
   conn.execute("INSERT INTO ventes VALUES (2,'2024-01-03',1,1,1,12.25,DEFAULT)")
@@ -90,6 +92,8 @@ def test_dbt_stability_and_immutable_facts(databases,tmp_path):
   assert conn.execute('SELECT * FROM marts.fct_ventes WHERE vente_id=1').fetchall()==initial
   assert conn.execute('SELECT count(*) FROM snapshots.snap_clients').fetchone()[0]==2
   assert conn.execute('SELECT count(*) FROM snapshots.snap_produits').fetchone()[0]==2
+  assert str(conn.execute('SELECT prix FROM marts.dim_produit WHERE est_courant').fetchone()[0])=='13.25'
+  assert str(conn.execute('SELECT prix FROM marts.dim_produit WHERE NOT est_courant').fetchone()[0])=='12.25'
   assert conn.execute('SELECT count(*) FROM marts.dim_date').fetchone()[0]==3
   assert conn.execute('SELECT count(*) FROM marts.fct_ventes f JOIN marts.dim_client c USING(client_sk) JOIN marts.dim_produit p USING(produit_sk) WHERE f.vente_id=2 AND c.est_courant AND p.est_courant').fetchone()[0]==1
   assert conn.execute('SELECT libelle FROM marts.dim_categorie').fetchone()[0]=='Libellé actuel'

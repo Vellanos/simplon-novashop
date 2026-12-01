@@ -96,3 +96,15 @@ scripts/novashop dbt-docs
 Les étapes sont également disponibles séparément : `staging`, `dbt-snapshot`, `dbt-run`, `dbt-test`. Les commandes normales n’utilisent jamais full-refresh. L’état métier de cette étape reste limité au lot 1. Les profils dbt demeurent locaux ; DBT_DATABASE permet de cibler les bases isolées pendant les tests.
 
 Le [modèle OLAP](docs/modele_olap.md) présente le flocon, les schémas physiques, SCD1/SCD2, les faits incrémentaux, la journalisation et les commandes de génération du lineage. Le journal CSV est commun aux deux ETL ; pour une source PostgreSQL, fichier_entree contient le nom de relation.
+
+## Validation de l’historisation
+
+L’état métier contient désormais le lot 2 ; les versions du lot 1 sont conservées. Les preuves avant/après, exemples réels, montants et résultats d’idempotence figurent dans [validation_historisation.md](docs/validation_historisation.md).
+
+```bash
+scripts/novashop history-verify   # requêtes SQL en lecture seule
+scripts/novashop history-compare # comparaison avec les preuves locales conservées
+scripts/novashop dbt-docs
+```
+
+La génération de documentation et la consultation locale du lineage suivent les commandes du [modèle OLAP](docs/modele_olap.md). Les captures de preuve, journaux et artefacts restent locaux ; aucun full-refresh n’est nécessaire.
