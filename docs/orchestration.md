@@ -36,7 +36,7 @@ scripts/novashop airflow-cli dags list-runs novashop_pipeline
 scripts/novashop warehouse-verify
 ```
 
-La valeur replay_lot doit suivre le dernier lot effectivement validé si d’autres lots sont ajoutés ultérieurement. Les commandes trigger génèrent des identifiants d’exécution uniques lorsqu’aucun run-id n’est fourni. L’interface est sur http://127.0.0.1:8081.
+La valeur replay_lot doit être égale au dernier lot effectivement validé si d’autres lots sont ajoutés ultérieurement. Les commandes trigger génèrent des identifiants d’exécution uniques lorsqu’aucun run-id n’est fourni. L’interface est sur http://127.0.0.1:8081.
 
 Windows, WSL, Docker, PostgreSQL, API server, scheduler et DAG processor doivent fonctionner pour les exécutions planifiées. Les tâches manquées pendant l’arrêt ne sont pas rattrapées automatiquement. Aucun nouveau service système n’est installé.
 

@@ -58,6 +58,8 @@ Les tests utilisent des connexions TCP réellement authentifiées sous chaque ut
 
 ## Résultats réellement obtenus
 
+Ces résultats proviennent de la validation des rôles. Ils constituent une preuve historique ; le README présente le socle global ultérieur et les contrôles ciblés des évolutions.
+
 - 32 tests de permissions réussis : connexions, SELECT, DML, CREATE/ALTER/DROP, propriété héritée, séquences, schémas futurs, refus analyst, rôle NOLOGIN, héritage et absence de privilèges globaux.
 - 104 tests Python de non-régression réussis ; les 37 tests dbt sont réexécutés sur l’entrepôt réel.
 - Les refus SQL analyst sont des InsufficientPrivilege, SQLSTATE 42501, sur des objets existants et des instructions valides.

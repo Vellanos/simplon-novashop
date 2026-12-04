@@ -1,20 +1,93 @@
 version: 2
 snapshots:
-  - name: snap_clients
-    description: Historique natif dbt des huit attributs métier clients, stratégie check ; aucune détection des suppressions.
-    columns:
-      - name: dbt_scd_id
-        description: Identifiant natif stable de version, réutilisé comme client_sk.
-      - name: dbt_valid_from
-        description: Début de validité observé lors de la capture dbt.
-      - name: dbt_valid_to
-        description: Fin exclusive de validité ; NULL pour la version courante.
-  - name: snap_produits
-    description: Historique natif des libellés, catégories et prix produits ; métadonnées techniques exclues.
-    columns:
-      - name: dbt_scd_id
-        description: Identifiant natif stable de version, réutilisé comme produit_sk.
-      - name: dbt_valid_from
-        description: Début de validité observé lors de la capture dbt.
-      - name: dbt_valid_to
-        description: Fin exclusive de validité ; NULL pour la version courante.
+- name: snap_clients
+  description: Historique natif dbt des huit attributs métier clients, stratégie check ; aucune détection des suppressions.
+  columns:
+  - name: client_id
+    description: Client concerné.
+    data_type: integer
+  - name: nom
+    description: Nom du client.
+    data_type: text
+  - name: prenom
+    description: Prénom du client.
+    data_type: text
+  - name: email
+    description: Adresse email ; aucune unicité imposée.
+    data_type: text
+  - name: telephone
+    description: Téléphone facultatif ; conservation des zéros et séparateurs.
+    data_type: text
+  - name: adresse
+    description: Adresse postale.
+    data_type: text
+  - name: ville
+    description: Ville de résidence.
+    data_type: text
+  - name: code_postal
+    description: Exactement cinq chiffres, zéros initiaux conservés.
+    data_type: text
+  - name: date_naissance
+    description: Date ISO de naissance.
+    data_type: date
+  - name: updated_at
+    description: Horodatage source conservé ; aucun fuseau fourni.
+    data_type: timestamp without time zone
+  - name: date_traitement
+    description: Horodatage réel du traitement ; défaut clock_timestamp().
+    data_type: timestamp with time zone
+  - name: dbt_scd_id
+    description: Identifiant natif dbt stable et unique par version.
+    data_type: text
+  - name: dbt_updated_at
+    description: Horodatage technique natif associé à la version dbt.
+    data_type: timestamp without time zone
+  - name: dbt_valid_from
+    description: Début de validité natif de la capture.
+    data_type: timestamp without time zone
+  - name: dbt_valid_to
+    description: Fin exclusive de validité ; NULL pour la version courante.
+    data_type: timestamp without time zone
+  config:
+    meta:
+      grain: Une ligne par dbt_scd_id
+      primary_key: dbt_scd_id
+      historisation: SCD2 check
+- name: snap_produits
+  description: Historique natif des libellés, catégories et prix produits ; métadonnées techniques exclues.
+  columns:
+  - name: produit_id
+    description: Produit vendu.
+    data_type: integer
+  - name: libelle
+    description: Libellé du produit.
+    data_type: text
+  - name: categorie_id
+    description: Catégorie du produit.
+    data_type: integer
+  - name: prix
+    description: Prix strictement positif.
+    data_type: numeric(12,2)
+  - name: updated_at
+    description: Horodatage source conservé ; aucun fuseau fourni.
+    data_type: timestamp without time zone
+  - name: date_traitement
+    description: Horodatage réel du traitement ; défaut clock_timestamp().
+    data_type: timestamp with time zone
+  - name: dbt_scd_id
+    description: Identifiant natif dbt stable et unique par version.
+    data_type: text
+  - name: dbt_updated_at
+    description: Horodatage technique natif associé à la version dbt.
+    data_type: timestamp without time zone
+  - name: dbt_valid_from
+    description: Début de validité natif de la capture.
+    data_type: timestamp without time zone
+  - name: dbt_valid_to
+    description: Fin exclusive de validité ; NULL pour la version courante.
+    data_type: timestamp without time zone
+  config:
+    meta:
+      grain: Une ligne par dbt_scd_id
+      primary_key: dbt_scd_id
+      historisation: SCD2 check

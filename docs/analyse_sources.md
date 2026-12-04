@@ -18,7 +18,7 @@ La comparaison se fait en mémoire : Unicode NFC, espaces normalisés, casse neu
 | lot2/produits | 85 | 85 | 0 | 0 |
 | lot2/ventes | 5000 | 5000 | 0 | 0 |
 
-Aucun fichier de ventes dans le lot 1. Les volumes après dédoublonnage sont des projections en mémoire : aucune ligne métier n’est chargée dans PostgreSQL.
+Aucun fichier de ventes dans le lot 1. Les volumes après dédoublonnage sont calculés en mémoire. Le script d’analyse ne charge aucune ligne métier dans PostgreSQL ; les chargements ETL sont documentés séparément.
 
 Tous les fichiers sont en UTF-8, séparés par des virgules. Les colonnes suivent les quatre entités du dictionnaire OLTP, sans `date_traitement`. Les dates de naissance et de vente sont au format `YYYY-MM-DD` ; `updated_at` utilise `YYYY-MM-DD HH:MM:SS`, sans fuseau.
 

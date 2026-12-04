@@ -155,7 +155,7 @@ def write_summary(report):
         '|---|---:|---:|---:|---:|']
     for name, info in files.items():
         lines.append(f"| {name} | {info['lignes']} | {info['cles_uniques']} | {info['doublons_exacts_excedentaires']} | {info['doublons_cles_excedentaires']} |")
-    lines += ['', 'Aucun fichier de ventes dans le lot 1. Les volumes après dédoublonnage sont des projections en mémoire : aucune ligne métier n’est chargée dans PostgreSQL.', '',
+    lines += ['', 'Aucun fichier de ventes dans le lot 1. Les volumes après dédoublonnage sont calculés en mémoire. Le script d’analyse ne charge aucune ligne métier dans PostgreSQL ; les chargements ETL sont documentés séparément.', '',
         'Tous les fichiers sont en UTF-8, séparés par des virgules. Les colonnes suivent les quatre entités du dictionnaire OLTP, sans `date_traitement`. Les dates de naissance et de vente sont au format `YYYY-MM-DD` ; `updated_at` utilise `YYYY-MM-DD HH:MM:SS`, sans fuseau.', '',
         '## Qualité constatée', '']
     for name, info in files.items():

@@ -1,130 +1,214 @@
 version: 2
 models:
-  - name: dim_client
-    description: Versions SCD2 des clients ; clé native dbt stable par version.
-    columns:
-      - name: client_sk
-        description: client sk
-        data_tests:
-          - not_null
-          - unique
-      - name: client_id
-        description: client id
-        data_tests:
-          - not_null
-      - name: date_debut_validite
-        description: date debut validite
-        data_tests:
-          - not_null
-      - name: est_courant
-        description: est courant
-        data_tests:
-          - not_null
-  - name: dim_produit
-    description: Versions SCD2 des produits et relation vers la catégorie SCD1.
-    columns:
-      - name: produit_sk
-        description: produit sk
-        data_tests:
-          - not_null
-          - unique
-      - name: produit_id
-        description: produit id
-        data_tests:
-          - not_null
-      - name: categorie_id
-        description: categorie id
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_categorie')
-                field: categorie_id
-      - name: date_debut_validite
-        description: date debut validite
-        data_tests:
-          - not_null
-      - name: est_courant
-        description: est courant
-        data_tests:
-          - not_null
-  - name: dim_categorie
-    description: Dernier libellé de chaque catégorie, sans historique.
-    columns:
-      - name: categorie_id
-        description: categorie id
-        data_tests:
-          - not_null
-          - unique
-      - name: libelle
-        description: libelle
-        data_tests:
-          - not_null
-  - name: dim_date
-    description: Calendrier journalier borné par les ventes ; vide sans vente.
-    columns:
-      - name: date_id
-        description: date id
-        data_tests:
-          - not_null
-          - unique
-      - name: date_complete
-        description: date complete
-        data_tests:
-          - not_null
-      - name: annee
-        description: annee
-        data_tests:
-          - not_null
-      - name: trimestre
-        description: trimestre
-        data_tests:
-          - not_null
-      - name: mois
-        description: mois
-        data_tests:
-          - not_null
-      - name: jour_semaine
-        description: jour semaine
-        data_tests:
-          - not_null
-  - name: fct_ventes
-    description: Une vente par identifiant ; rattachement aux versions courantes lors de la première insertion.
-    columns:
-      - name: vente_id
-        description: vente id
-        data_tests:
-          - not_null
-          - unique
-      - name: client_sk
-        description: client sk
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_client')
-                field: client_sk
-      - name: produit_sk
-        description: produit sk
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_produit')
-                field: produit_sk
-      - name: date_id
-        description: date id
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_id
-      - name: quantite
-        description: quantite
-        data_tests:
-          - not_null
-      - name: montant
-        description: montant
-        data_tests:
-          - not_null
+- name: dim_client
+  description: Versions SCD2 des clients ; clé native dbt stable par version.
+  columns:
+  - name: client_sk
+    description: Clé stable de version client, identifiant natif dbt_scd_id.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+  - name: client_id
+    description: Client concerné.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: nom
+    description: Nom du client.
+    data_type: text
+  - name: prenom
+    description: Prénom du client.
+    data_type: text
+  - name: email
+    description: Adresse email ; aucune unicité imposée.
+    data_type: text
+  - name: telephone
+    description: Téléphone facultatif ; conservation des zéros et séparateurs.
+    data_type: text
+  - name: adresse
+    description: Adresse postale.
+    data_type: text
+  - name: ville
+    description: Ville de résidence.
+    data_type: text
+  - name: code_postal
+    description: Exactement cinq chiffres, zéros initiaux conservés.
+    data_type: text
+  - name: date_naissance
+    description: Date ISO de naissance.
+    data_type: date
+  - name: date_debut_validite
+    description: Début de validité natif de la version dbt.
+    data_tests:
+    - not_null
+    data_type: timestamp without time zone
+  - name: date_fin_validite
+    description: Fin exclusive de validité ; NULL pour la version courante.
+    data_type: timestamp without time zone
+  - name: est_courant
+    description: Vrai si la fin de validité est NULL.
+    data_tests:
+    - not_null
+    data_type: boolean
+  config:
+    meta:
+      grain: Une ligne par client_sk
+      primary_key: client_sk
+      historisation: SCD2 check
+- name: dim_produit
+  description: Versions SCD2 des produits et relation vers la catégorie SCD1.
+  columns:
+  - name: produit_sk
+    description: Clé stable de version produit, identifiant natif dbt_scd_id.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+  - name: produit_id
+    description: Produit vendu.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: libelle
+    description: Libellé du produit.
+    data_type: text
+  - name: prix
+    description: Prix strictement positif.
+    data_type: numeric(12,2)
+  - name: categorie_id
+    description: Catégorie du produit.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_categorie')
+          field: categorie_id
+    data_type: integer
+  - name: date_debut_validite
+    description: Début de validité natif de la version dbt.
+    data_tests:
+    - not_null
+    data_type: timestamp without time zone
+  - name: date_fin_validite
+    description: Fin exclusive de validité ; NULL pour la version courante.
+    data_type: timestamp without time zone
+  - name: est_courant
+    description: Vrai si la fin de validité est NULL.
+    data_tests:
+    - not_null
+    data_type: boolean
+  config:
+    meta:
+      grain: Une ligne par produit_sk
+      primary_key: produit_sk
+      historisation: SCD2 check
+- name: dim_categorie
+  description: Dernier libellé de chaque catégorie, sans historique.
+  columns:
+  - name: categorie_id
+    description: Catégorie du produit.
+    data_tests:
+    - not_null
+    - unique
+    data_type: integer
+  - name: libelle
+    description: Libellé du produit.
+    data_tests:
+    - not_null
+    data_type: text
+  config:
+    meta:
+      grain: Une ligne par categorie_id
+      primary_key: categorie_id
+      historisation: SCD1
+- name: dim_date
+  description: Calendrier journalier borné par les ventes ; vide sans vente.
+  columns:
+  - name: date_id
+    description: Identifiant du jour, entier YYYYMMDD ; relation vers dim_date.
+    data_tests:
+    - not_null
+    - unique
+    data_type: integer
+  - name: date_complete
+    description: Jour du calendrier, bornes de vente incluses.
+    data_tests:
+    - not_null
+    data_type: date
+  - name: annee
+    description: Année civile.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: trimestre
+    description: Trimestre civil, de 1 à 4.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: mois
+    description: Numéro de mois, de 1 à 12.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: jour_semaine
+    description: Jour ISO, lundi 1 à dimanche 7.
+    data_tests:
+    - not_null
+    data_type: integer
+  config:
+    meta:
+      grain: Une ligne par date_id
+      primary_key: date_id
+      historisation: état courant
+- name: fct_ventes
+  description: Une vente par identifiant ; rattachement aux versions courantes lors de la première insertion.
+  columns:
+  - name: vente_id
+    description: Identifiant vente source.
+    data_tests:
+    - not_null
+    - unique
+    data_type: integer
+  - name: client_sk
+    description: Clé stable de version client, identifiant natif dbt_scd_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_client')
+          field: client_sk
+    data_type: text
+  - name: produit_sk
+    description: Clé stable de version produit, identifiant natif dbt_scd_id.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_produit')
+          field: produit_sk
+    data_type: text
+  - name: date_id
+    description: Identifiant du jour, entier YYYYMMDD ; relation vers dim_date.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+    data_type: integer
+  - name: quantite
+    description: Quantité entière strictement positive.
+    data_tests:
+    - not_null
+    data_type: integer
+  - name: montant
+    description: Montant décimal exact validé dans ETL 1, conservé dans les faits existants.
+    data_tests:
+    - not_null
+    data_type: numeric(12,2)
+  config:
+    meta:
+      grain: Une ligne par vente_id
+      primary_key: vente_id
+      historisation: append immuable

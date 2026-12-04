@@ -20,7 +20,7 @@ Les champs sensibles de `.env.example` restent vides. Les secrets effectifs sont
 
 ## Constat sur l'historique examiné
 
-Deux commits accessibles après actualisation des références. Le commit `24154fa56e0e` contient six valeurs de remplacement non vides dans `.env.example`, lignes 2, 4, 5, 6, 8 et 9. Elles ne sont pas les secrets générés localement. Ces valeurs ont été supprimées de la version actuelle, de l’index et de l’historique réécrit. Les deux commits initiaux et leur contenu fonctionnel sont conservés ; seul le fichier exemple a été corrigé. Aucun secret actif local ni détection Gitleaks n'a été retrouvé dans l'historique examiné.
+Lors de l’audit initial, avant réécriture, deux commits étaient accessibles après actualisation des références. Le commit historique `24154fa56e0e`, remplacé par le nettoyage ciblé, contenait six valeurs de remplacement non vides dans `.env.example`, lignes 2, 4, 5, 6, 8 et 9. Elles ne sont pas les secrets générés localement. Ces valeurs ont été supprimées de la version actuelle, de l’index et de l’historique réécrit. Les deux commits initiaux et leur contenu fonctionnel sont conservés ; seul le fichier exemple a été corrigé. Aucun secret actif local ni détection Gitleaks n'a été retrouvé dans l'historique examiné.
 
 Les noms de comptes techniques, les identifiants de clients fictifs, les noms de dépendances, les références aux variables et les associations utilisateur/rôle SimpleAuthManager ne constituent pas des mots de passe. Ils n'ont pas été masqués par des exclusions générales.
 
@@ -36,4 +36,4 @@ Les commandes de contrôle ne réalisent aucune réécriture, révocation, rotat
 
 ## Vérification ciblée de check_connections.py
 
-Dans `scripts/check_connections.py`, les arguments `password` des lignes 7 et 14 proviennent exclusivement de `os.environ`. L'arbre de travail, l'index et le fichier publié dans `24154fa56e0e` sont identiques. Aucune valeur de mot de passe ni URI de connexion avec mot de passe incorporé n'y est constatée. Les libellés de comptes et noms de variables ne sont pas des secrets. Sur ce contenu, l'alerte signalée correspond à un faux positif probable ; sa règle et sa ligne exactes restent nécessaires pour confirmer le rapprochement avec GitGuardian.
+Dans `scripts/check_connections.py`, les arguments `password` des lignes 7 et 14 proviennent exclusivement de `os.environ`. L'arbre de travail, l'index et le fichier de référence publié avant nettoyage dans `24154fa56e0e` sont identiques. Aucune valeur de mot de passe ni URI de connexion avec mot de passe incorporé n'y est constatée. Les libellés de comptes et noms de variables ne sont pas des secrets. Sur ce contenu, l'alerte signalée correspond à un faux positif probable ; sa règle et sa ligne exactes restent nécessaires pour confirmer le rapprochement avec GitGuardian.

@@ -48,7 +48,7 @@ Les relations du diagramme sont vérifiées par les tests dbt ; les clés des di
 
 ## Schémas et transfert
 
-`staging` contient les quatre tables, avec les mêmes colonnes et types que l’OLTP. Les quatre lectures ont lieu dans une seule transaction REPEATABLE READ, READ ONLY. Les lignes sont conservées en mémoire, adapté aux volumes du projet. Une transaction distincte sur OLAP tronque ensemble les quatre tables staging, les remplit et compare les effectifs avant validation. Une erreur annule tout le rafraîchissement. Les schémas snapshots et marts ne sont jamais vidés par le transfert.
+`staging` contient les quatre tables, avec les mêmes colonnes et types que l’OLTP. Les quatre lectures ont lieu dans une seule transaction REPEATABLE READ, READ ONLY. Les lignes sont conservées en mémoire, ce qui est adapté aux volumes du projet. Une transaction distincte sur OLAP tronque ensemble les quatre tables staging, les remplit et compare les effectifs avant validation. Une erreur annule tout le rafraîchissement. Les schémas snapshots et marts ne sont jamais vidés par le transfert.
 
 Le compte ETL possède staging et conserve uniquement SELECT/INSERT/DDL nécessaires dans ce schéma. Le compte dbt possède snapshots et marts et dispose de SELECT sur staging, sans droit INSERT. L’administrateur intervient uniquement pour l’initialisation des schémas et permissions. `scripts/novashop warehouse-init` est relançable ; le transfert n’exige ensuite aucun compte administrateur.
 
@@ -84,3 +84,5 @@ dbt/.venv/bin/dbt docs serve --project-dir dbt --host 127.0.0.1 --port 8082
 ```
 
 Les artefacts manifest, catalogue, run_results et site HTML restent dans dbt/target, ignoré par Git. Le serveur de documentation peut être arrêté avec Ctrl+C.
+
+Le [dictionnaire OLAP](dictionnaire_olap.md) complète les types et descriptions de toutes les colonnes des marts. Les YAML décrivent aussi chaque colonne staging et snapshot, sa granularité et sa stratégie.
