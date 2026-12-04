@@ -24,7 +24,7 @@ Lors de l’audit initial, avant réécriture, deux commits étaient accessibles
 
 Les noms de comptes techniques, les identifiants de clients fictifs, les noms de dépendances, les références aux variables et les associations utilisateur/rôle SimpleAuthManager ne constituent pas des mots de passe. Ils n'ont pas été masqués par des exclusions générales.
 
-Le détail de l'alerte GitGuardian doit être rapproché de ce constat avant de valider la publication. Aucune rotation n'est justifiée par les seules valeurs de remplacement constatées. Une alerte portant sur un autre secret impose une nouvelle qualification ; ne pas réutiliser un secret réellement exposé.
+L’audit et la remédiation ciblée ont été validés avant la reprise du développement. Aucune rotation n’est justifiée par les seules valeurs de remplacement constatées. Le statut de clôture de l’alerte dans le service GitGuardian n’est pas attesté par les contrôles locaux. Toute nouvelle alerte impose une qualification distincte ; ne pas réutiliser un secret réellement exposé.
 
 ## Nettoyage de l'historique
 
@@ -36,4 +36,4 @@ Les commandes de contrôle ne réalisent aucune réécriture, révocation, rotat
 
 ## Vérification ciblée de check_connections.py
 
-Dans `scripts/check_connections.py`, les arguments `password` des lignes 7 et 14 proviennent exclusivement de `os.environ`. L'arbre de travail, l'index et le fichier de référence publié avant nettoyage dans `24154fa56e0e` sont identiques. Aucune valeur de mot de passe ni URI de connexion avec mot de passe incorporé n'y est constatée. Les libellés de comptes et noms de variables ne sont pas des secrets. Sur ce contenu, l'alerte signalée correspond à un faux positif probable ; sa règle et sa ligne exactes restent nécessaires pour confirmer le rapprochement avec GitGuardian.
+Dans `scripts/check_connections.py`, les arguments `password` des lignes 7 et 14 proviennent exclusivement de `os.environ`. L'arbre de travail, l'index et le fichier de référence publié avant nettoyage dans `24154fa56e0e` sont identiques. Aucune valeur de mot de passe ni URI de connexion avec mot de passe incorporé n'y est constatée. Les libellés de comptes et noms de variables ne sont pas des secrets. Sur ce contenu, l’alerte signalée correspond à un faux positif probable. Le rapprochement exact avec la règle GitGuardian n’est pas documenté ; les contrôles locaux portent sur le code et l’historique réellement accessibles.

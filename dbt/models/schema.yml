@@ -107,13 +107,13 @@ models:
   description: Dernier libellé de chaque catégorie, sans historique.
   columns:
   - name: categorie_id
-    description: Catégorie du produit.
+    description: Identifiant de la catégorie.
     data_tests:
     - not_null
     - unique
     data_type: integer
   - name: libelle
-    description: Libellé du produit.
+    description: Libellé actuel de la catégorie.
     data_tests:
     - not_null
     data_type: text

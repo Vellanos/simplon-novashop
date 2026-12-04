@@ -49,10 +49,10 @@ sources:
     description: Libellés actuels des catégories.
     columns:
     - name: categorie_id
-      description: Catégorie du produit.
+      description: Identifiant de la catégorie.
       data_type: integer
     - name: libelle
-      description: Libellé du produit.
+      description: Libellé actuel de la catégorie.
       data_type: text
     - name: updated_at
       description: Horodatage source conservé ; aucun fuseau fourni.

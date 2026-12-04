@@ -46,7 +46,7 @@ WSL, cron et PostgreSQL/Docker doivent fonctionner aux horaires prévus. Aucun r
 
 logs/backup_log.csv est distinct du journal ETL. Colonnes : date_traitement, type_sauvegarde, base, schema, fichier, heure_debut, heure_fin, duree_s, taille_octets, statut et message. Les écritures sont verrouillées et les erreurs enregistrent uniquement leur classe, jamais une chaîne de connexion.
 
-backup-status affiche les derniers succès, durées, tailles et taux de réussite par type. Les échecs contrôlés des tests restent dans des journaux temporaires isolés. Aucun dashboard n’est développé.
+backup-status affiche les derniers succès, durées, tailles et taux de réussite par type. Les échecs contrôlés des tests restent dans des journaux temporaires isolés. Le dashboard Streamlit reprend ces données de sauvegarde selon les formules du [SLA](sla.md).
 
 ## Restaurations de contrôle
 
@@ -63,7 +63,7 @@ Il s’agit donc d’une validation de restauration des données et structures, 
 
 Une sélection de schéma n’emporte pas automatiquement ses dépendances externes. Les deux snapshots actuels sont autonomes et leur restauration dans une base neuve a été vérifiée. Le transfert et les restaurations ne réinitialisent aucun snapshot métier.
 
-## Tests et futures captures
+## Tests et contrôles d’exploitation
 
 ```bash
 scripts/novashop backup-test
@@ -76,7 +76,7 @@ probe installe une entrée temporaire dédiée, attend un marqueur créé unique
 
 Les tests couvrent pgpass, permissions, environnement minimal, archives invalides, empreintes, verrou, rétention sur fichiers isolés et préservation de crontab. L’échec contrôlé appelle réellement pg_dump avec une option invalide ajoutée uniquement par le test, sans altérer la connexion ou les bases ; le fichier incomplet est supprimé et error est journalisé dans le répertoire temporaire de test.
 
-Les résultats des restaurations sont conservés dans .local/backups/restore_report.json. Les archives et leurs contrôles restent hors Git jusqu’à la préparation explicite des livrables. Leur contenu SQL est audité localement, sans être affiché ni transmis à un service externe. Aucune capture d’écran n’est générée à cette étape.
+Les résultats des restaurations sont conservés dans .local/backups/restore_report.json. Les archives et leurs contrôles restent hors Git et sont sélectionnés dans le rendu local. Leur contenu SQL est audité localement, sans être affiché ni transmis à un service externe. Le rendu contient une capture réelle de cron, des commandes et des sauvegardes réussies ; la restauration est étayée par ses rapports, sans capture supplémentaire.
 
 ## Résultats de validation
 

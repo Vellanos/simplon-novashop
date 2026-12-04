@@ -36,3 +36,8 @@ service-account*.json
 **/.streamlit/secrets.toml
 **/simple_auth_manager_passwords*.json*
 **/airflow.cfg
+
+# Rendu local contrôlé, captures et dumps non publiés
+livrables/
+/NovaShop_captures.zip
+/NovaShop_Livrables_Simplon.zip

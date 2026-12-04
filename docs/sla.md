@@ -61,7 +61,7 @@ Les fichiers absents/vides, colonnes invalides, erreurs de lecture, échecs API 
 - Sauvegarde trop ancienne : vérifier cron et PostgreSQL, exécuter une sauvegarde et contrôler son archive avant de considérer l’incident résolu.
 - Mesure indisponible : rétablir sa source ou collecter les événements futurs ; ne pas compléter artificiellement les données historiques.
 
-## Démarrage, arrêt et futures captures
+## Démarrage, arrêt et consultation
 
 Depuis la racine du dépôt WSL :
 
@@ -77,11 +77,11 @@ scripts/novashop dashboard-stop
 
 Adresse : http://127.0.0.1:8501. Pour changer le port, arrêter le dashboard puis lancer `scripts/novashop dashboard-start --port 8502`.
 
-Pour les futures captures : ouvrir l’adresse locale, choisir la période, cliquer Actualiser, consulter successivement les trois onglets. Les âges affichés changent naturellement avec le temps. Cette étape ne produit aucune capture d’écran.
+Pour consulter les indicateurs, ouvrir l’adresse locale, choisir la période, cliquer Actualiser et consulter les trois onglets. Les âges affichés changent naturellement avec le temps. Le rendu conserve les preuves documentaires et tests existants ; aucune capture du dashboard n’est requise.
 
 ## Validation réalisée
 
-140 tests Python et 37 tests dbt réussis. Streamlit a été démarré réellement sur 127.0.0.1:8501, avec interface et endpoint de santé HTTP 200. AppTest a exécuté le script sur les sources réelles, les trois périodes et le bouton Actualiser sans exception. L’arrêt ciblé puis le redémarrage sont vérifiés.
+Lors de la validation initiale de la supervision : 140 tests Python et 37 tests dbt réussis. Streamlit a été démarré réellement sur 127.0.0.1:8501, avec interface et endpoint de santé HTTP 200. AppTest a exécuté le script sur les sources réelles, les trois périodes et le bouton Actualiser sans exception. L’arrêt ciblé puis le redémarrage sont vérifiés.
 
 Les volumes et empreintes OLTP/OLAP restent identiques aux preuves de l’étape 5. Les valeurs d’authentification restent locales ; les contrôles Git et Gitleaks ne signalent aucune alerte.
 

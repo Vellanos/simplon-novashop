@@ -6,7 +6,7 @@ Projet individuel Data Engineer Simplon : CSV → PostgreSQL OLTP → staging �
 
 Les lots 1 et 2 sont chargés. L’entrepôt conserve le lot 1 et les changements du lot 2 : **595 versions clients, 95 versions produits, 9 catégories, 655 dates et 5 000 ventes**, total exact **746503,79**. Le modèle de faits rattache les nouvelles ventes aux versions courantes au chargement, sans modifier les faits déjà insérés.
 
-ETL, historisation, rôles, sauvegardes/restaurations, cron et dashboard ont été validés. Le socle de validation comprend 140 tests Python et 37 tests dbt ; les contrôles ciblés des évolutions ultérieures sont consignés dans leur documentation. La réception réelle d’une alerte Slack reste à vérifier avec un webhook local autorisé. Aucun engagement de disponibilité 24 h/24 n’est revendiqué.
+ETL, historisation, rôles, sauvegardes/restaurations, cron et dashboard ont été validés. La dernière validation globale comprend 146 tests Python et 37 tests dbt réussis. La réception d’une alerte Slack a été confirmée par un test manuel déclaré par le porteur du projet ; aucune capture de cette notification n’est jointe au rendu. Aucun engagement de disponibilité 24 h/24 n’est revendiqué.
 
 ## Architecture et environnement
 
@@ -56,7 +56,7 @@ La première installation, l’initialisation ordonnée des snapshots et les dix
 
 Les sept CSV fictifs de sources/lot1 et sources/lot2 restent strictement inchangés ; leurs empreintes sont dans docs/integrite_sources.json. Ils peuvent être versionnés pour cet exercice. De véritables données personnelles ne doivent pas être publiées dans ce dépôt public.
 
-.env, pgpass, profils sensibles, secrets Streamlit/Airflow, environnements, journaux, rejets de test et dumps non contrôlés restent locaux selon les règles de publication. Les dumps restent hors Git jusqu’à validation explicite des livrables. Les rejets métier sont sensibles dans un contexte réel et ne doivent pas être publiés sans contrôle.
+.env, pgpass, profils sensibles, secrets Streamlit/Airflow, environnements, journaux, rejets de test et dumps non contrôlés restent locaux selon les règles de publication. Les dumps, journaux opérationnels, captures et archives de rendu restent hors Git ; ils sont réunis dans le rendu local contrôlé. Les rejets métier sont sensibles dans un contexte réel et ne doivent pas être publiés sans contrôle.
 
 ```bash
 python3 scripts/install_security.py
@@ -77,3 +77,9 @@ scripts/novashop dbt-docs
 ```
 
 Les descriptions, types, clés, granularités et stratégies figurent dans les YAML dbt ; source() et ref() portent le lineage. Les artefacts de dbt/target sont générés localement et ignorés. La procédure de consultation est dans le modèle OLAP. Les résultats passés datés constituent des preuves d’exécution, pas des mesures actuelles à recopier dans le dashboard.
+
+## Validation et rendu
+
+La [matrice de validation finale](docs/validation_finale.md) rassemble les preuves techniques et les limites acceptées. Le [guide de démonstration](docs/guide_demonstration.md) décrit les trois captures retenues et les commandes de consultation. Les six dossiers et leur README sont réunis dans NovaShop_Livrables_Simplon.zip, à la racine du projet, hors Git. Le dépôt GitHub contient le code, les sources fictives et la documentation reproductible.
+
+Deux limites sont acceptées : aucune capture Slack n’est jointe pour le test manuel déclaré ; le délai de traitement des nouveaux lots reste non mesurable faute d’événements horodatés suffisants. La collecte est prévue pour les prochains lots, sans reconstitution artificielle de l’historique.

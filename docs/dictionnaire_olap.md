@@ -37,8 +37,8 @@ Types relevés dans PostgreSQL ; clés et relations logiques portées par les te
 
 | Colonne | Type réel | Description |
 |---|---|---|
-| categorie_id | integer | Catégorie du produit. |
-| libelle | text | Libellé du produit. |
+| categorie_id | integer | Identifiant de la catégorie. |
+| libelle | text | Libellé actuel de la catégorie. |
 
 ## dim_date
 

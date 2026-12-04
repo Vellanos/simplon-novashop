@@ -52,9 +52,9 @@ Les trois environnements uv restent indépendants. Une mise à jour Airflow néc
 
 Ne jamais utiliser full-refresh sur l’entrepôt métier ni supprimer les volumes pour réparer une erreur. Les backups locaux ne garantissent pas une reprise après perte du PC : une copie hors machine, chiffrée et testée, reste une mesure de production proposée et non installée.
 
-## Points encore ouverts
+## Limites du rendu
 
-La réception réelle Slack reste à vérifier avec un webhook local autorisé. Les captures, livrables et démonstration finale restent hors de cette maintenance documentaire. Aucun responsable ne doit présenter ces points comme déjà validés.
+La réception Slack est confirmée par un test manuel déclaré par le porteur du projet, sans capture jointe ni observation directe pendant les contrôles automatisés. Le délai des nouveaux lots reste non mesurable jusqu’à la collecte d’événements suffisants. Ces limites acceptées ne constituent pas des travaux de développement en attente ; les interventions de maintenance ci-dessus sont des procédures normales d’exploitation.
 
 ## Validation de la revue documentaire
 

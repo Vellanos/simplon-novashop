@@ -69,7 +69,7 @@ Ces résultats proviennent de la validation des rôles. Ils constituent une preu
 - Lecture analyst après reconstruction : 595 clients historisés, 95 produits historisés, 9 catégories, 655 dates et 5 000 faits.
 - Les empreintes des quatre tables OLTP et onze relations OLAP sont identiques aux preuves de l’étape 5. Le montant total reste exactement 746503,79.
 
-## Procédure pour les futures captures
+## Démonstration reproductible des permissions
 
 `roles-demo` affiche successivement les rôles, appartenances, ACL et défauts ; une lecture OLAP réussie sous analyst ; une écriture analyst refusée ; une connexion OLTP refusée ; puis les opérations engineer dans des transactions annulées.
 

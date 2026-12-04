@@ -20,7 +20,7 @@ La relance manuelle accepte uniquement le dernier lot validé. Un ancien lot et 
 
 Les commandes manuelles ETL/dbt hors DAG ne mettent pas automatiquement le suivi à jour. Elles ne doivent pas être exécutées en concurrence avec Airflow ; max_active_runs protège les exécutions du DAG, pas des commandes lancées indépendamment. Il n’existe pas de transaction distribuée englobant OLTP, staging et snapshots : la reprise s’appuie sur les étapes idempotentes, les empreintes et le lot en attente.
 
-## Commandes et futures captures
+## Commandes d’exploitation
 
 Depuis la racine du dépôt WSL :
 
@@ -42,7 +42,7 @@ Windows, WSL, Docker, PostgreSQL, API server, scheduler et DAG processor doivent
 
 ## Journalisation
 
-Les treize colonnes du journal existant sont inchangées. Sous Airflow, pipeline et etape reprennent exactement dag_id et task_id, transmis aux sous-processus. Le message ajoute dag_run, tentative et lot lorsque disponible. Les en-têtes et écritures CSV sont protégés par verrou.
+Les douze colonnes du journal existant sont inchangées. Sous Airflow, pipeline et etape reprennent exactement dag_id et task_id, transmis aux sous-processus. Le message ajoute dag_run, tentative et lot lorsque disponible. Les en-têtes et écritures CSV sont protégés par verrou.
 
 Les ETL conservent une ligne par fichier ou relation et par étape traitée ; dbt conserve les détails de chaque modèle, capture et test sous l’identifiant réel de la tâche qui les appelle. Les commandes ne rajoutent pas de ligne d’erreur si l’ETL a déjà journalisé l’échec pour la même exécution et tentative. Une erreur de lancement ou une commande échouée sans trace est journalisée par le DAG puis propagée.
 
@@ -52,9 +52,9 @@ Exemples réellement exécutés : detect_lot skip sans nouveau lot ; csv_to_oltp
 
 Le callback on_failure_callback utilise urllib.request, sans fournisseur Slack supplémentaire. Le message contient pipeline, étape, heure Europe/Paris, lot si disponible et classe d’erreur. Le texte brut des exceptions, les URL de connexion, valeurs métier et secrets ne sont jamais incorporés. Une erreur d’envoi est absorbée et ne remplace jamais l’échec initial.
 
-Aucun webhook réel n’est configuré : les tests HTTP sont simulés et la réception Slack reste à valider.
+Les tests automatisés valident le callback et les échanges HTTP simulés. Le porteur du projet déclare avoir testé manuellement avec succès la notification lors d’un échec Airflow et confirmé sa réception. Cette réception n’a pas été observée directement pendant les contrôles automatisés de clôture. Aucune capture Slack n’est jointe : cette limite documentaire est acceptée pour le rendu. Aucun horaire ni identifiant d’exécution n’est attribué à ce test manuel.
 
-Pour configurer :
+Sur une nouvelle installation, la configuration reste locale :
 
 1. Ouvrir https://api.slack.com/apps et créer une application dans l’espace de travail autorisé.
 2. Activer Incoming Webhooks, puis Add New Webhook to Workspace et choisir le canal.
@@ -72,7 +72,7 @@ scripts/novashop airflow-demo
 scripts/novashop airflow-cli dags list-runs novashop_error_demo
 ```
 
-La tâche controlled_failure échoue volontairement, sans retry, sans connexion PostgreSQL ni lecture/écriture des CSV. Elle écrit error dans logs/airflow_demo/etl_log.csv et déclenche exactement le même callback que le DAG principal. Sans webhook configuré, la notification est notée non_configure ; aucune réussite Slack n’est revendiquée.
+La tâche controlled_failure échoue volontairement, sans retry, sans connexion PostgreSQL ni lecture/écriture des CSV. Elle écrit error dans logs/airflow_demo/etl_log.csv et déclenche exactement le même callback que le DAG principal. Sans webhook configuré, la notification est notée non_configure. Les traces jointes de la démonstration automatisée conservent cet état réel ; elles ne constituent pas une preuve de réception du test manuel déclaré.
 
 ## Tests et intégrité
 
@@ -82,6 +82,6 @@ Les exécutions réelles de référence sont step6_no_new_lot (skip propre), ste
 
 ## Résultats de validation
 
-72 tests Python et 37 tests dbt réussis. L’import des deux DAG, les sept dépendances, le fuseau, le calendrier, catchup, max_active_runs et la politique de retry sont contrôlés avec l’environnement Airflow dédié. Les trois exécutions réelles ont été constatées dans les métadonnées Airflow : absence de lot success avec tâches skipped ; relance lot 2 success ; démonstration failed attendu. Le callback a enregistré non_configure sans envoi réseau réel.
+Lors de la validation initiale de l’orchestration : 72 tests Python et 37 tests dbt réussis. L’import des deux DAG, les sept dépendances, le fuseau, le calendrier, catchup, max_active_runs et la politique de retry sont contrôlés avec l’environnement Airflow dédié. Les trois exécutions réelles ont été constatées dans les métadonnées Airflow : absence de lot success avec tâches skipped ; relance lot 2 success ; démonstration failed attendu. Le callback a enregistré non_configure sans envoi réseau réel.
 
-Après ces exécutions, les empreintes des quatre tables OLTP et des onze relations OLAP sont identiques aux preuves de l’étape 5. Les 595 versions clients, 95 versions produits, 9 catégories, 655 dates et 5 000 faits sont conservés. Le suivi reste au lot 2, sans lot en attente. Les journaux ont les treize colonnes attendues et les véritables identifiants de DAG/tâches.
+Après ces exécutions, les empreintes des quatre tables OLTP et des onze relations OLAP sont identiques aux preuves de l’étape 5. Les 595 versions clients, 95 versions produits, 9 catégories, 655 dates et 5 000 faits sont conservés. Le suivi reste au lot 2, sans lot en attente. Les journaux ont les douze colonnes attendues et les véritables identifiants de DAG/tâches.
