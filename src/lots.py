@@ -1,6 +1,7 @@
 """Suivi local atomique des lots ; aucun accès aux bases dans la sélection."""
 from contextlib import contextmanager
 import fcntl
+from datetime import datetime,timezone
 import hashlib
 import json
 import os
@@ -61,7 +62,11 @@ def select(root=ROOT/'sources',path=STATE,replay=None,validate=None):
   expected=pending['fingerprints'] if pending else state.get('last_fingerprints') if lot==last else None
   if expected and hashes!=expected:raise LotError('Le contenu du lot a changé depuis sa sélection ou validation')
   if validate:validate(lot)
-  state['pending']={'lot':lot,'fingerprints':hashes};save(path,state)
+  first=pending.get('detected_at') if pending else None
+  if lot>last and not first:first=datetime.now(timezone.utc).isoformat()
+  state['pending']={'lot':lot,'fingerprints':hashes,'detected_at':first}
+  if first:state.setdefault('detections',{}).setdefault(str(lot),{'detected_at':first,'validated_at':None})
+  save(path,state)
   return lot
 
 def validate_complete(lot,root=ROOT/'sources',path=STATE):
@@ -69,6 +74,7 @@ def validate_complete(lot,root=ROOT/'sources',path=STATE):
   state=load(path);pending=state.get('pending')
   if not pending or pending['lot']!=lot:raise LotError('Aucun lot correspondant en attente')
   if fingerprints(root,lot)!=pending['fingerprints']:raise LotError('Sources modifiées pendant le traitement')
+  if pending.get('detected_at'):state.setdefault('detections',{})[str(lot)]={'detected_at':pending['detected_at'],'validated_at':datetime.now(timezone.utc).isoformat()}
   state.update(last_validated=lot,last_fingerprints=pending['fingerprints'],pending=None)
   save(path,state)
 

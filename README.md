@@ -144,3 +144,16 @@ scripts/novashop backup-status
 ```
 
 Les sauvegardes custom, pgpass privé, rétention, commandes cron et restaurations en bases temporaires sont décrits dans [sauvegardes_restauration.md](docs/sauvegardes_restauration.md). Les dumps restent locaux. Cron nécessite WSL et PostgreSQL disponibles ; aucun rattrapage automatique n’est garanti.
+
+## Supervision SLA et dashboard
+
+```bash
+scripts/novashop monitoring-setup
+scripts/novashop dashboard-start
+scripts/novashop dashboard-test
+scripts/novashop dashboard-stop
+```
+
+Le dashboard local est sur http://127.0.0.1:8501 ; le port est configurable avec `dashboard-start --port 8502`. Il lit l’API Airflow avec un viewer et l’OLAP avec analyst, sans utiliser l’administrateur. La première activation du viewer nécessite le redémarrage Airflow indiqué dans [sla.md](docs/sla.md).
+
+Six SLI, seuils SLO, filtres, formules, données manquantes et limites WSL sont documentés dans [sla.md](docs/sla.md). Le délai des nouveaux lots reste non mesurable tant qu’aucun nouveau lot n’a été horodaté ; les mesures passées ne sont pas reconstruites.
