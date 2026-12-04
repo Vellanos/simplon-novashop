@@ -132,3 +132,15 @@ scripts/novashop role-psql --role analyst --database novashop_olap
 ```
 
 Engineer administre les objets des deux bases métier par héritage des propriétaires ; analyst lit uniquement OLAP. Les groupes sont NOLOGIN, les comptes de démonstration et secrets locaux sont distincts des comptes techniques. La [matrice des permissions](docs/roles_et_permissions.md) décrit les propriétaires, droits futurs, contrôles et procédures de démonstration.
+
+## Sauvegardes et restauration
+
+```bash
+scripts/novashop backup-setup
+scripts/novashop backup-full
+scripts/novashop backup-partial
+scripts/novashop backup-cron install
+scripts/novashop backup-status
+```
+
+Les sauvegardes custom, pgpass privé, rétention, commandes cron et restaurations en bases temporaires sont décrits dans [sauvegardes_restauration.md](docs/sauvegardes_restauration.md). Les dumps restent locaux. Cron nécessite WSL et PostgreSQL disponibles ; aucun rattrapage automatique n’est garanti.

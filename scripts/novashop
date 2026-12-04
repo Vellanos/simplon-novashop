@@ -66,6 +66,13 @@ case "${1:-help}" in
   role-psql) shift; .venv/bin/python scripts/database_roles.py psql "$@" ;;
   roles-verify) .venv/bin/python scripts/database_roles.py verify ;;
   roles-demo) .venv/bin/python scripts/database_roles.py demo ;;
+  backup-setup) .venv/bin/python scripts/backup.py setup ;;
+  backup-full) .venv/bin/python scripts/backup.py full ;;
+  backup-partial) .venv/bin/python scripts/backup.py snapshots ;;
+  restore-test) shift; .venv/bin/python scripts/backup.py restore-test "$@" ;;
+  backup-cron) shift; .venv/bin/python scripts/backup_cron.py "$@" ;;
+  backup-test) .venv/bin/python -m pytest tests/test_backup.py -q ;;
+  backup-status) .venv/bin/python scripts/backup_status.py ;;
   check) .venv/bin/python scripts/check_connections.py ;;
-  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare|lot-init|lot-detect|lot-validate|airflow-cli|airflow-check|airflow-demo|roles-setup|roles-test|role-psql|roles-verify|roles-demo}" ;;
+  *) echo "Usage: scripts/novashop {install|postgres-start|airflow-init|airflow-start|airflow-stop|stop|dbt-debug|check|oltp-schema|oltp-test|oltp-verify|analyse-sources|etl|etl-test|warehouse-init|staging|dbt-snapshot|dbt-run|dbt-test|dbt-docs|etl2|warehouse-verify|warehouse-test|history-verify|history-compare|lot-init|lot-detect|lot-validate|airflow-cli|airflow-check|airflow-demo|roles-setup|roles-test|role-psql|roles-verify|roles-demo|backup-setup|backup-full|backup-partial|restore-test|backup-cron|backup-test|backup-status}" ;;
 esac
